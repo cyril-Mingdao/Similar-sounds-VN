@@ -10,6 +10,7 @@
   公布後點「聲母」「韻母」卡播放的聲母、韻母音檔為詹宗龍老師自行錄製（與〈羅馬字拼音互動遊戲〉同一批）。
   臺語聲調依越南語聲調對應（入聲 sắc→8、nặng→4；huyền→3），平聲 ngang 依音檔實際音高（Praat 基頻分析）判定，並經教師審聽修正；只公布近似度 100% 及教師審聽修正過的組合，其餘顯示「無近似音」。
   2026-12-03：全螢幕鈕只留圖示；QR code 圖示鈕併入頂欄全螢幕鈕右側（取消外框按鈕列）；頁尾只留版權宣告。
+  2026-12-04：手機直式頂欄（標題＋四顆鈕）一列顯示；data.js／common.js 改用固定版本號可快取，加快載入。
   簡報筆與鍵盤操作：▶ 聲母→韻母→聲調→答案→台語音→下一題／◀ 倒退｜空白 播放｜S 慢速｜Enter 依序公布｜A 全部公布｜R 隨機｜T 倒數｜Esc 清空
 -->
 <html lang="zh-Hant">
@@ -180,6 +181,14 @@ footer{flex:none;font-size:clamp(.6rem,1.4vmin,.75rem);color:#777;text-align:cen
 #tqrfull .qrh{grid-column:2;font-size:clamp(12px,1.8vh,18px);color:#777;white-space:nowrap}
 #tqrfull .qrc{grid-column:3;justify-self:end;text-align:right;font-size:clamp(11px,1.5vh,14px);color:#888;line-height:1.5;white-space:nowrap}
 @media (max-width:520px){#tqrfull .qrft{grid-template-columns:1fr;justify-items:center;gap:2px}#tqrfull .qrh,#tqrfull .qrc{grid-column:1}#tqrfull .qrc{justify-self:end}}
+/* 手機直式：頂欄標題與四顆鈕一列顯示（2026-12-04） */
+@media (max-aspect-ratio:1/1){
+  header{flex-wrap:nowrap;gap:clamp(4px,1.6vw,12px)}
+  header h1{font-size:clamp(.78rem,4.1vw,1.2rem);flex:0 1 auto;min-width:0;overflow:hidden}
+  .tools{margin-left:auto;flex:none;flex-wrap:nowrap;gap:clamp(3px,1.2vw,8px)}
+  .tog{font-size:clamp(.66rem,3.2vw,1rem);padding:clamp(3px,.8vmin,7px) clamp(6px,2vw,14px)}
+  .tog.icon{padding:clamp(3px,.8vmin,7px) clamp(6px,1.8vw,12px)}
+}
 </style>
 <!--FAVICON--><link rel="icon" type="image/png" sizes="192x192" href="favicon.png"><link rel="apple-touch-icon" href="favicon.png"><!--/FAVICON-->
 </head>
@@ -237,8 +246,7 @@ footer{flex:none;font-size:clamp(.6rem,1.4vmin,.75rem);color:#777;text-align:cen
 </main>
 <footer>© 2026 詹宗龍（臺中明道中學）</footer>
 
-<script>/* 每次載入都取最新的題庫與共用程式，避免快取造成新舊檔混用 */
-document.write('<script src="data.js?v=' + Date.now() + '"><\/script><script src="common.js?v=' + Date.now() + '"><\/script>');</script>
+<script src="data.js?v=f3a84d2d27"></script><script src="common.js?v=f3a84d2d27"></script>
 <script>
 (function(){
 'use strict';
