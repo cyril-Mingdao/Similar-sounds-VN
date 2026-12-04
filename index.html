@@ -189,6 +189,13 @@ footer{flex:none;font-size:clamp(.6rem,1.4vmin,.75rem);color:#777;text-align:cen
   .tog{font-size:clamp(.66rem,3.2vw,1rem);padding:clamp(3px,.8vmin,7px) clamp(6px,2vw,14px)}
   .tog.icon{padding:clamp(3px,.8vmin,7px) clamp(6px,1.8vw,12px)}
 }
+/* 房子鈕讓位（2026-12-04） */
+@media (max-aspect-ratio:1/1){
+  .tools{gap:clamp(2px,.8vw,8px)}
+  .tog{padding-left:clamp(5px,1.6vw,14px);padding-right:clamp(5px,1.6vw,14px)}
+  .tog.icon{padding-left:clamp(3px,1.1vw,12px);padding-right:clamp(3px,1.1vw,12px)}
+}
+@media (max-aspect-ratio:1/1) and (max-width:340px){ header h1{font-size:3.6vw} }
 </style>
 <!--FAVICON--><link rel="icon" type="image/png" sizes="192x192" href="favicon.png"><link rel="apple-touch-icon" href="favicon.png"><!--/FAVICON-->
 </head>
@@ -198,7 +205,7 @@ footer{flex:none;font-size:clamp(.6rem,1.4vmin,.75rem);color:#777;text-align:cen
   <div class="tools">
     <button class="tog" id="tgMap" aria-pressed="false" title="在越南語字母下顯示臺羅（教師備課用）">對照提示</button>
     <button class="tog" id="tgHide" aria-pressed="false" title="只播音，不讓學生看到越南語拼寫">隱藏越文</button>
-    <button class="tog icon" id="tgFull" aria-pressed="false" title="全螢幕" aria-label="全螢幕"><svg class="ic ic-en" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 3h7v2H5v5H3zm11 0h7v7h-2V5h-5zM3 14h2v5h5v2H3zm16 0h2v7h-7v-2h5z"/></svg><svg class="ic ic-ex" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 3h2v7H3V8h5zm6 0h2v5h5v2h-7zM3 14h7v7H8v-5H3zm11 0h7v2h-5v5h-2z"/></svg></button>
+    <button type="button" class="tog icon" id="tgHome" title="宗龍的台語課網站" aria-label="宗龍的台語課網站" onclick="window.open('https://sites.google.com/ms.mingdao.edu.tw/tsiam','_blank','noopener')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 3 2 11.5h3V21h5.5v-6h3v6H19v-9.5h3z"/></svg></button><button class="tog icon" id="tgFull" aria-pressed="false" title="全螢幕" aria-label="全螢幕"><svg class="ic ic-en" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 3h7v2H5v5H3zm11 0h7v7h-2V5h-5zM3 14h2v5h5v2H3zm16 0h2v7h-7v-2h5z"/></svg><svg class="ic ic-ex" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 3h2v7H3V8h5zm6 0h2v5h5v2h-7zM3 14h7v7H8v-5H3zm11 0h7v2h-5v5h-2z"/></svg></button>
     <button class="tog icon" id="tgQr" title="全螢幕顯示本網頁 QR code" aria-label="全螢幕顯示本網頁 QR code"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 3h8v8H3zm2 2v4h4V5zm8-2h8v8h-8zm2 2v4h4V5zM3 13h8v8H3zm2 2v4h4v-4zm8-2h3v3h-3zm3 3h3v3h-3zm3-3h2v3h-2zm-6 6h3v2h-3zm5 0h3v2h-3z"/></svg></button>
   </div>
 </header>
