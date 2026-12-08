@@ -207,7 +207,25 @@ footer{flex:none;font-size:clamp(.6rem,1.4vmin,.75rem);color:#777;text-align:cen
 }
 </style>
 <!--FAVICON--><link rel="icon" type="image/png" sizes="192x192" href="favicon.png"><link rel="apple-touch-icon" href="favicon.png"><!--/FAVICON-->
-</head>
+<style id="thk-css">
+/* 學思達講義／A3 海報 下載預覽（add_dl.py）© 2026 詹宗龍（臺中明道中學） */
+#thk{position:fixed;inset:0;z-index:2147483000;background:#111;color:#fff;display:flex;flex-direction:column;gap:clamp(6px,1.4vmin,12px);padding:clamp(8px,1.6vmin,16px);font-family:"Microsoft JhengHei","Noto Sans TC",sans-serif;box-sizing:border-box}
+#thk[hidden]{display:none}
+#thk *{box-sizing:border-box}
+#thk .thk-bar{display:flex;align-items:center;gap:clamp(6px,1.2vmin,12px);flex-wrap:nowrap;min-width:0}
+#thk .thk-tabs{display:flex;gap:6px;flex:0 1 auto;min-width:0}
+#thk .thk-tab{border:2px solid #FFD400;background:transparent;color:#FFD400;border-radius:999px;padding:.35em .9em;font:inherit;font-weight:900;font-size:clamp(13px,2.2vmin,19px);white-space:nowrap;cursor:pointer}
+#thk .thk-tab[aria-selected="true"]{background:#FFD400;color:#111}
+#thk .thk-ttl{flex:1 1 auto;min-width:0;font-weight:900;font-size:clamp(14px,2.4vmin,22px);color:#FFD400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#thk .thk-dl{flex:0 0 auto;display:inline-flex;align-items:center;gap:.4em;border:0;border-radius:999px;background:#FFD400;color:#111;font:inherit;font-weight:900;font-size:clamp(13px,2.2vmin,19px);padding:.45em 1em;white-space:nowrap;cursor:pointer}
+#thk .thk-dl svg{width:1.1em;height:1.1em}
+#thk .thk-x{flex:0 0 auto;width:clamp(34px,5.6vmin,46px);height:clamp(34px,5.6vmin,46px);border:2px solid #fff;border-radius:50%;background:transparent;color:#fff;font-size:clamp(18px,3vmin,26px);line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+#thk .thk-body{flex:1 1 auto;min-height:0;overflow:auto;background:#2A2A2A;border-radius:12px;display:flex;justify-content:center;align-items:flex-start;padding:clamp(8px,2vmin,24px)}
+#thk .thk-body img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;background:#fff;box-shadow:0 6px 30px rgba(0,0,0,.5);cursor:zoom-in;margin:auto}
+#thk .thk-body.zoom img{max-height:none;width:min(100%,1240px);cursor:zoom-out;margin:0 auto}
+#thk .thk-note{color:#bbb;font-size:clamp(11px,1.8vmin,15px);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:560px){#thk .thk-ttl{display:none}#thk .thk-tabs{flex:1 1 auto}#thk .thk-tab{padding:.35em .6em}#thk .thk-dl{padding:.45em .7em}}
+</style></head>
 <body>
 <header>
   <h1><span class="mlw">🎧</span>聽越語<span class="mlw">．</span>拼台羅</h1>
@@ -215,7 +233,7 @@ footer{flex:none;font-size:clamp(.6rem,1.4vmin,.75rem);color:#777;text-align:cen
     <button class="tog" id="tgMap" aria-pressed="false" title="在越南語字母下顯示臺羅（教師備課用）">對照<span class="mlw">提示</span></button>
     <button class="tog" id="tgHide" aria-pressed="false" title="只播音，不讓學生看到越南語拼寫">隱藏<span class="mlw">越文</span></button>
     <button type="button" class="tog icon" id="tgHome" title="宗龍的台語課網站" aria-label="宗龍的台語課網站" onclick="window.open('https://sites.google.com/ms.mingdao.edu.tw/tsiam','_blank','noopener')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 3 2 11.5h3V21h5.5v-6h3v6H19v-9.5h3z"/></svg></button><button class="tog icon" id="tgFull" aria-pressed="false" title="全螢幕" aria-label="全螢幕"><svg class="ic ic-en" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 3h7v2H5v5H3zm11 0h7v7h-2V5h-5zM3 14h2v5h5v2H3zm16 0h2v7h-7v-2h5z"/></svg><svg class="ic ic-ex" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 3h2v7H3V8h5zm6 0h2v5h5v2h-7zM3 14h7v7H8v-5H3zm11 0h7v2h-5v5h-2z"/></svg></button>
-    <button class="tog icon" id="tgQr" title="全螢幕顯示本網頁 QR code" aria-label="全螢幕顯示本網頁 QR code"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 3h8v8H3zm2 2v4h4V5zm8-2h8v8h-8zm2 2v4h4V5zM3 13h8v8H3zm2 2v4h4v-4zm8-2h3v3h-3zm3 3h3v3h-3zm3-3h2v3h-2zm-6 6h3v2h-3zm5 0h3v2h-3z"/></svg></button>
+    <button class="tog icon" id="tgQr" title="全螢幕顯示本網頁 QR code" aria-label="全螢幕顯示本網頁 QR code"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 3h8v8H3zm2 2v4h4V5zm8-2h8v8h-8zm2 2v4h4V5zM3 13h8v8H3zm2 2v4h4v-4zm8-2h3v3h-3zm3 3h3v3h-3zm3-3h2v3h-2zm-6 6h3v2h-3zm5 0h3v2h-3z"/></svg></button><button type="button" class="tog icon" id="thkb" title="學思達講義（預覽、下載 PDF）" aria-label="學思達講義：預覽與下載 PDF"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12M7 10.5l5 5 5-5M4 16.5V20h16v-3.5"/></svg></button>
   </div>
 </header>
 
@@ -756,6 +774,60 @@ f.addEventListener('click',close);
 // QR 開著時攔下所有按鍵（簡報筆、空白鍵不會在背後換題），Esc 關閉
 d.addEventListener('keydown',function(e){if(f.hidden)return;e.stopImmediatePropagation();e.preventDefault();if(e.key==='Escape')close();},true);
 d.addEventListener('fullscreenchange',function(){if(!fsEl()&&fs){fs=false;f.hidden=true;}});
+})();
+</script>
+<script id="thk-js">
+/* 下載鈕：先全螢幕預覽，再按「下載 PDF」。Chrome／Edge 電腦版開「另存新檔」並預設桌面，其他瀏覽器用一般下載。
+   © 2026 詹宗龍（臺中明道中學） */
+(() => {
+  const DOCS = [{"tab": "學思達講義", "title": "學思達講義《聽越語拼台羅》", "img": "handout.webp?v=14f11596", "pdf": "handout.pdf?v=e5b76a07", "name": "詹宗龍-聽越語拼台羅-學思達講義.pdf"}];
+  const d = document, $ = id => d.getElementById(id);
+  const ov = d.createElement('div');
+  ov.id = 'thk'; ov.hidden = true; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', '下載');
+  ov.innerHTML = '<div class="thk-bar">' + (DOCS.length > 1 ? '<div class="thk-tabs" role="tablist">' +
+      DOCS.map((x, i) => '<button type="button" class="thk-tab" role="tab" data-i="' + i + '">' + x.tab + '</button>').join('') + '</div>' : '') +
+    '<div class="thk-ttl"></div>' +
+    '<button type="button" class="thk-dl"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12M7 10.5l5 5 5-5M4 16.5V20h16v-3.5"/></svg>下載 PDF</button>' +
+    '<button type="button" class="thk-x" title="關閉" aria-label="關閉">✕</button></div>' +
+    '<div class="thk-body"><img alt=""></div><div class="thk-note">點預覽圖可放大／縮小・Esc 關閉</div>';
+  d.body.appendChild(ov);
+  const body = ov.querySelector('.thk-body'), img = ov.querySelector('img'), ttl = ov.querySelector('.thk-ttl');
+  let cur = 0, fsOn = false;
+  function show(i) {
+    cur = i; const x = DOCS[i];
+    ov.querySelectorAll('.thk-tab').forEach(t => t.setAttribute('aria-selected', +t.dataset.i === i));
+    ttl.textContent = x.title; img.alt = x.title + '（預覽）'; img.src = x.img; body.classList.remove('zoom'); body.scrollTop = 0;
+  }
+  function open() {
+    ov.hidden = false; show(cur);
+    const e = d.documentElement, r = e.requestFullscreen || e.webkitRequestFullscreen;
+    if (!(d.fullscreenElement || d.webkitFullscreenElement) && r) { try { const p = r.call(e); if (p && p.then) p.then(() => { fsOn = true; }).catch(() => {}); } catch (_) {} }
+  }
+  function close() {
+    ov.hidden = true;
+    if (fsOn && (d.fullscreenElement || d.webkitFullscreenElement)) { const x = d.exitFullscreen || d.webkitExitFullscreen; try { const p = x.call(d); if (p && p.catch) p.catch(() => {}); } catch (_) {} }
+    fsOn = false;
+  }
+  async function save() {
+    const x = DOCS[cur];
+    const plain = () => { const a = d.createElement('a'); a.href = x.pdf; a.download = x.name; d.body.appendChild(a); a.click(); a.remove(); };
+    if (window.showSaveFilePicker) {
+      let h;
+      try { h = await window.showSaveFilePicker({ suggestedName: x.name, startIn: 'desktop', types: [{ description: 'PDF', accept: { 'application/pdf': ['.pdf'] } }] }); }
+      catch (err) { if (err && err.name === 'AbortError') return; h = null; }
+      if (h) { try { const r = await fetch(x.pdf, { cache: 'no-store' }); if (!r.ok) throw 0; const w = await h.createWritable(); await r.body.pipeTo(w); return; } catch (_) {} }
+    }
+    plain();
+  }
+  ov.querySelectorAll('.thk-tab').forEach(t => t.addEventListener('click', () => show(+t.dataset.i)));
+  ov.querySelector('.thk-dl').addEventListener('click', save);
+  ov.querySelector('.thk-x').addEventListener('click', close);
+  body.addEventListener('click', e => { if (e.target === img) body.classList.toggle('zoom'); });
+  d.addEventListener('keydown', e => { if (!ov.hidden && e.key === 'Escape') { e.stopPropagation(); close(); } }, true);
+  d.addEventListener('fullscreenchange', () => { if (!(d.fullscreenElement || d.webkitFullscreenElement)) fsOn = false; });
+  let b = $('thkb');
+  if (b) { const c = b.cloneNode(true); b.replaceWith(c); b = c; }   // 拿掉原本的直接下載，改開預覽
+  b.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); open(); });
 })();
 </script>
 </body>
