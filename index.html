@@ -225,6 +225,7 @@ footer{flex:none;font-size:clamp(.6rem,1.4vmin,.75rem);color:#777;text-align:cen
 #thk .thk-body.zoom img{max-height:none;width:min(100%,1240px);cursor:zoom-out;margin:0 auto}
 #thk .thk-note{color:#bbb;font-size:clamp(11px,1.8vmin,15px);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:560px){#thk .thk-ttl{display:none}#thk .thk-tabs{flex:1 1 auto}#thk .thk-tab{padding:.35em .6em}#thk .thk-dl{padding:.45em .7em}}
+
 </style></head>
 <body>
 <header>
@@ -777,7 +778,7 @@ d.addEventListener('fullscreenchange',function(){if(!fsEl()&&fs){fs=false;f.hidd
 })();
 </script>
 <script id="thk-js">
-/* 下載鈕：先全螢幕預覽，再按「下載 PDF」。Chrome／Edge 電腦版開「另存新檔」並預設桌面，其他瀏覽器用一般下載。
+/* 下載鈕：先預覽（不進入全螢幕），再按「下載 PDF」。Chrome／Edge 電腦版開「另存新檔」並預設桌面，其他瀏覽器用一般下載。
    © 2026 詹宗龍（臺中明道中學） */
 (() => {
   const DOCS = [{"tab": "學思達講義", "title": "學思達講義《聽越語拼台羅》", "img": "handout.webp?v=14f11596", "pdf": "handout.pdf?v=e5b76a07", "name": "詹宗龍-聽越語拼台羅-學思達講義.pdf"}];
@@ -792,22 +793,15 @@ d.addEventListener('fullscreenchange',function(){if(!fsEl()&&fs){fs=false;f.hidd
     '<div class="thk-body"><img alt=""></div><div class="thk-note">點預覽圖可放大／縮小・Esc 關閉</div>';
   d.body.appendChild(ov);
   const body = ov.querySelector('.thk-body'), img = ov.querySelector('img'), ttl = ov.querySelector('.thk-ttl');
-  let cur = 0, fsOn = false;
+  let cur = 0;
   function show(i) {
     cur = i; const x = DOCS[i];
     ov.querySelectorAll('.thk-tab').forEach(t => t.setAttribute('aria-selected', +t.dataset.i === i));
     ttl.textContent = x.title; img.alt = x.title + '（預覽）'; img.src = x.img; body.classList.remove('zoom'); body.scrollTop = 0;
   }
-  function open() {
-    ov.hidden = false; show(cur);
-    const e = d.documentElement, r = e.requestFullscreen || e.webkitRequestFullscreen;
-    if (!(d.fullscreenElement || d.webkitFullscreenElement) && r) { try { const p = r.call(e); if (p && p.then) p.then(() => { fsOn = true; }).catch(() => {}); } catch (_) {} }
-  }
-  function close() {
-    ov.hidden = true;
-    if (fsOn && (d.fullscreenElement || d.webkitFullscreenElement)) { const x = d.exitFullscreen || d.webkitExitFullscreen; try { const p = x.call(d); if (p && p.catch) p.catch(() => {}); } catch (_) {} }
-    fsOn = false;
-  }
+  // 預覽視窗本身就鋪滿視窗（position:fixed），不進入全螢幕（老師 2026-12-08 規定）
+  function open() { ov.hidden = false; show(cur); }
+  function close() { ov.hidden = true; }
   async function save() {
     const x = DOCS[cur];
     const plain = () => { const a = d.createElement('a'); a.href = x.pdf; a.download = x.name; d.body.appendChild(a); a.click(); a.remove(); };
@@ -819,15 +813,26 @@ d.addEventListener('fullscreenchange',function(){if(!fsEl()&&fs){fs=false;f.hidd
     }
     plain();
   }
-  ov.querySelectorAll('.thk-tab').forEach(t => t.addEventListener('click', () => show(+t.dataset.i)));
-  ov.querySelector('.thk-dl').addEventListener('click', save);
-  ov.querySelector('.thk-x').addEventListener('click', close);
-  body.addEventListener('click', e => { if (e.target === img) body.classList.toggle('zoom'); });
-  d.addEventListener('keydown', e => { if (!ov.hidden && e.key === 'Escape') { e.stopPropagation(); close(); } }, true);
-  d.addEventListener('fullscreenchange', () => { if (!(d.fullscreenElement || d.webkitFullscreenElement)) fsOn = false; });
   let b = $('thkb');
   if (b) { const c = b.cloneNode(true); b.replaceWith(c); b = c; }   // 拿掉原本的直接下載，改開預覽
-  b.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); open(); });
+  // 下載鈕與預覽視窗內的點擊／按鍵一律在 window 捕獲階段自己處理並停止傳遞，
+  // 頁面「第一次點擊就自動全螢幕」之類的 document 監聽收不到 → 按下載圖示不會全螢幕。
+  const guard = e => {
+    const t = e.target; if (!t || !t.closest) return;
+    const onBtn = b && b.contains(t), inOv = !ov.hidden && ov.contains(t);
+    if (!onBtn && !inOv) return;
+    e.stopPropagation();
+    if (e.type !== 'click') return;
+    e.preventDefault();
+    if (onBtn) { open(); if (b.blur) b.blur(); return; }
+    const tab = t.closest('.thk-tab');
+    if (tab) show(+tab.dataset.i);
+    else if (t.closest('.thk-dl')) save();
+    else if (t.closest('.thk-x')) close();
+    else if (t === img) body.classList.toggle('zoom');
+  };
+  ['pointerdown', 'pointerup', 'mousedown', 'mouseup', 'touchstart', 'touchend', 'click', 'dblclick'].forEach(k => window.addEventListener(k, guard, true));
+  window.addEventListener('keydown', e => { if (ov.hidden) return; e.stopPropagation(); if (e.key === 'Escape') { e.preventDefault(); close(); } }, true);
 })();
 </script>
 </body>
