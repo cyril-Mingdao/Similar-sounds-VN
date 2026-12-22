@@ -237,7 +237,7 @@ footer{flex:none;font-size:clamp(.6rem,1.4vmin,.75rem);color:#777;text-align:cen
 @media (max-width:820px){#thk .thk-bar:has(.thk-tab:nth-child(5)){flex-wrap:wrap}#thk .thk-bar:has(.thk-tab:nth-child(5)) .thk-tabs{order:3;flex:1 0 100%}#thk .thk-bar:has(.thk-tab:nth-child(5)) .thk-tab{flex:1 1 auto;text-align:center;padding-left:.45em;padding-right:.45em}#thk .thk-bar:has(.thk-tab:nth-child(5)) .thk-ttl{display:block}}   /* 五個分頁（小組、個人各有講義與簡報）：平板以下分頁自成一列 */
 @media (max-width:380px){#thk .thk-bar:has(.thk-tab:nth-child(5)) .thk-tabs{flex-wrap:wrap}#thk .thk-bar:has(.thk-tab:nth-child(5)) .thk-ttl{display:none}}
 /* 2026-12-18 透明文字層（textlayer.py）：可圈選、複製講義文字 */
-#thk .tl{position:absolute;overflow:hidden;line-height:1;container-type:inline-size;font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif}#thk .tl>div{position:absolute;white-space:pre;transform-origin:0 0;color:transparent;cursor:text}#thk .tl ::selection{background:rgba(0,95,255,.32);color:transparent}@media print{#thk .tl{display:none}}
+#thk .tl{position:absolute;overflow:hidden;line-height:1;container-type:inline-size;font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif}#thk .tl>div{position:absolute;white-space:pre;transform-origin:0 0;color:transparent;cursor:text}#thk .tl>a.lk{position:absolute;display:block;cursor:pointer;border-radius:4px}#thk .tl>a.lk:hover,#thk .tl>a.lk:focus-visible{outline:3px solid #FFD400;background:rgba(255,212,0,.18)}#thk .tl ::selection{background:rgba(0,95,255,.32);color:transparent}@media print{#thk .tl{display:none}}
 #thk .tl,#thk .tl *{-webkit-user-select:text!important;user-select:text!important;-webkit-touch-callout:default!important}   /* 網頁本身禁選字，預覽的講義文字例外 */
 
 </style></head>
@@ -795,7 +795,7 @@ d.addEventListener('fullscreenchange',function(){if(!fsEl()&&fs){fs=false;f.hidd
 /* 下載鈕：先預覽（不進入全螢幕），再按「下載 PDF」。Chrome／Edge 電腦版開「另存新檔」並預設桌面，其他瀏覽器用一般下載。
    © 2026 詹宗龍（臺中明道中學） */
 (() => {
-  const DOCS = [{"tab": "講義(小組)", "title": "學思達講義(小組)《聽越語拼台羅》", "img": ["handout-1.webp?v=8fc699e2", "handout-2.webp?v=20628445", "handout-3.webp?v=07b392d3", "handout-4.webp?v=1936072d", "handout-5.webp?v=f85c3850"], "pdf": "handout.pdf?v=f1b84323", "name": "詹宗龍-聽越語拼台羅-學思達講義(小組).pdf", "wide": true, "tl": "handout-text.json?v=87983090"}, {"tab": "講義(個人)", "title": "學思達講義(個人)《聽越語拼台羅》", "img": ["handout-personal-1.webp?v=cbd899a5", "handout-personal-2.webp?v=0a99e6e6"], "pdf": "handout-personal.pdf?v=61d47b33", "name": "詹宗龍-聽越語拼台羅-學思達講義(個人).pdf", "wide": true, "tl": "handout-personal-text.json?v=d0239919"}], LINKS = [];
+  const DOCS = [{"tab": "講義(小組)", "title": "學思達講義(小組)《聽越語拼台羅》", "img": ["handout-1.webp?v=8fc699e2", "handout-2.webp?v=20628445", "handout-3.webp?v=07b392d3", "handout-4.webp?v=1936072d", "handout-5.webp?v=f85c3850"], "pdf": "handout.pdf?v=f1b84323", "name": "詹宗龍-聽越語拼台羅-學思達講義(小組).pdf", "wide": true, "tl": "handout-text.json?v=fca6e678"}, {"tab": "講義(個人)", "title": "學思達講義(個人)《聽越語拼台羅》", "img": ["handout-personal-1.webp?v=cbd899a5", "handout-personal-2.webp?v=0a99e6e6"], "pdf": "handout-personal.pdf?v=61d47b33", "name": "詹宗龍-聽越語拼台羅-學思達講義(個人).pdf", "wide": true, "tl": "handout-personal-text.json?v=e873b624"}], LINKS = [];
   const d = document, $ = id => d.getElementById(id);
   const ov = d.createElement('div');
   ov.id = 'thk'; ov.hidden = true; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', '下載');
@@ -809,6 +809,9 @@ d.addEventListener('fullscreenchange',function(){if(!fsEl()&&fs){fs=false;f.hidd
   d.body.appendChild(ov);
   const body = ov.querySelector('.thk-body'), ttl = ov.querySelector('.thk-ttl'), note = ov.querySelector('.thk-note');
   let cur = 0; const TLS = {};
+  // 文字層＋QR 連結：網路一時失敗就再試兩次；還是失敗不留快取，下次開預覽會重抓
+  const getTL = (u, n = 2) => fetch(u).then(r => { if (!r.ok) throw 0; return r.json(); })
+    .catch(() => n ? new Promise(r => setTimeout(r, 600)).then(() => getTL(u, n - 1)) : (delete TLS[u], []));
   function fitTL(root){(root||document).querySelectorAll('.tl').forEach(function(t){var im=t.previousElementSibling;if(!im||im.tagName!=='IMG'||!im.offsetWidth)return;t.style.left=im.offsetLeft+'px';t.style.top=im.offsetTop+'px';t.style.width=im.offsetWidth+'px';t.style.height=im.offsetHeight+'px';var cw=im.offsetWidth;t.querySelectorAll(':scope>div').forEach(function(e){e.style.transform='none';var ow=e.offsetWidth;if(ow)e.style.transform='scaleX('+(parseFloat(e.getAttribute('data-w'))*cw/100/ow).toFixed(4)+')';});});}
   const refit = () => { if (!ov.hidden) fitTL(body); };
   window.addEventListener('resize', () => { clearTimeout(refit.t); refit.t = setTimeout(refit, 150); });
@@ -819,7 +822,7 @@ d.addEventListener('fullscreenchange',function(){if(!fsEl()&&fs){fs=false;f.hidd
     body.innerHTML = pages.map((u, k) => '<img loading="' + (k ? 'lazy' : 'eager') + '" src="' + u + '" alt="' + x.title + '（預覽' + (pages.length > 1 ? ' ' + (k + 1) + '／' + pages.length : '') + '）">').join('');
     body.classList.toggle('thk-multi', pages.length > 1); note.textContent = (pages.length > 1 ? '共 ' + pages.length + ' 頁，往下捲看全部・' : '') + '點預覽圖可放大／縮小・Esc 關閉'; body.classList.toggle('thk-wide', !!x.wide); body.classList.toggle('thk-zoom', !!x.wide); body.scrollTop = 0;
     const tok = show.tok = (show.tok || 0) + 1;   // 快速切換分頁時，只有最後一次的文字層會插入
-    if (x.tl) (TLS[x.tl] = TLS[x.tl] || fetch(x.tl).then(r => r.ok ? r.json() : []).catch(() => [])).then(a => {
+    if (x.tl) (TLS[x.tl] = TLS[x.tl] || getTL(x.tl)).then(a => {
       if (tok !== show.tok) return;
       body.querySelectorAll('img').forEach((im, k) => { if (!a[k] || (im.nextElementSibling && im.nextElementSibling.classList.contains('tl'))) return; im.insertAdjacentHTML('afterend', a[k]); im.addEventListener('load', refit); });
       refit();
@@ -857,6 +860,7 @@ d.addEventListener('fullscreenchange',function(){if(!fsEl()&&fs){fs=false;f.hidd
     else if (tab) show(+tab.dataset.i);
     else if (t.closest('.thk-dl')) save();
     else if (t.closest('.thk-x')) close();
+    else if (t.closest('.tl a.lk')) window.open(t.closest('a.lk').href, '_blank', 'noopener');   // 講義上的 QR code → 開對應網頁
     else if (t.tagName === 'IMG' || t.closest('.tl')) {
       if (String(window.getSelection && getSelection())) return;   // 圈選文字時不放大縮小
       const im = t.tagName === 'IMG' ? t : t.closest('.tl').previousElementSibling;
